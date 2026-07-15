@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { motion, useInView, AnimatePresence, useScroll, useTransform } from "framer-motion";
@@ -138,7 +139,7 @@ function VideoPlayer() {
                         className="absolute inset-0 flex items-center justify-center pointer-events-none">
                         <div className="w-24 h-24 rounded-full flex items-center justify-center"
                             style={{ backgroundColor: "rgba(157,114,56,0.92)", backdropFilter: "blur(12px)", boxShadow: "0 0 60px rgba(157,114,56,0.6)" }}>
-                            <span className="material-icons-round text-white" style={{ fontSize: 44, paddingLeft: 5 }}>play_arrow</span>
+                            <span className="material-icons-round text-white" style={{ fontSize: 44 }}>play_arrow</span>
                         </div>
                     </motion.div>
                 )}
@@ -235,7 +236,7 @@ export default function SlackMemoryPage() {
             <motion.nav className="fixed top-0 left-0 right-0 z-50 border-b"
                 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
                 style={{ backgroundColor: navBg, backdropFilter: navBlur, borderColor: "rgba(157,114,56,0.1)" } as never}>
-                <div className="flex items-center justify-between px-8 lg:px-16 py-4 max-w-screen-2xl mx-auto">
+                <div className="flex items-center justify-between px-5 md:px-8 lg:px-16 py-4 max-w-screen-2xl mx-auto">
                     <motion.div className="flex items-center gap-2.5" whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
                         <motion.img src="/icon48.png" alt="SM" className="w-7 h-7"
                             animate={{ rotate: [0, -6, 6, 0] }} transition={{ duration: 3, repeat: Infinity, repeatDelay: 7 }} />
@@ -249,18 +250,19 @@ export default function SlackMemoryPage() {
                         ))}
                     </div>
                     <motion.a href="/slackmemory-extension.zip" download="slackmemory-extension.zip"
-                        className="no-underline text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center gap-1.5"
+                        className="no-underline text-xs md:text-sm font-semibold px-4 md:px-5 py-2 md:py-2.5 rounded-xl flex items-center gap-1.5"
                         style={{ backgroundColor: T.amber, color: "#fff", boxShadow: "0 4px 16px rgba(157,114,56,0.35)" }}
                         whileHover={{ scale: 1.04, boxShadow: "0 8px 28px rgba(157,114,56,0.5)" }} whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 17 }}>
                         <span className="material-icons-round text-sm">download</span>
-                        Download Free
+                        <span className="hidden sm:inline">Download Free</span>
+                        <span className="sm:hidden">Download</span>
                     </motion.a>
                 </div>
             </motion.nav>
 
             {/* ════ HERO ═══════════════════════════════════════════════════════ */}
-            <section ref={heroRef} className="relative min-h-screen flex flex-col justify-center items-center text-center overflow-hidden pt-20 px-6">
+            <section ref={heroRef} className="relative min-h-screen flex flex-col justify-center items-center text-center overflow-hidden pt-24 pb-12 px-5 md:px-8">
                 {/* Background blobs */}
                 <motion.div className="absolute top-0 left-1/4 w-[700px] h-[700px] rounded-full pointer-events-none"
                     style={{ background: "radial-gradient(ellipse, rgba(157,114,56,0.14) 0%, transparent 70%)" }}
@@ -271,36 +273,37 @@ export default function SlackMemoryPage() {
 
                 <motion.div initial="hidden" animate={inHero ? "visible" : "hidden"} variants={SC} className="relative max-w-5xl mx-auto">
                     {/* Eyebrow */}
-                    <motion.div variants={FU} className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border mb-8 text-sm font-semibold"
+                    <motion.div variants={FU} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6 text-xs md:text-sm font-semibold"
                         style={{ backgroundColor: "rgba(157,114,56,0.07)", borderColor: "rgba(157,114,56,0.2)", color: T.amber }}>
-                        <span className="w-2 h-2 rounded-full" style={{ backgroundColor: T.amber, boxShadow: `0 0 6px ${T.amber}`, animation: "pulse 1.5s infinite" }} />
-                        Chrome Extension &nbsp;·&nbsp; Manifest V3 &nbsp;·&nbsp; TypeScript + React
+                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: T.amber, boxShadow: `0 0 6px ${T.amber}`, animation: "pulse 1.5s infinite" }} />
+                        <span className="hidden sm:inline">Chrome Extension &nbsp;·&nbsp; Manifest V3 &nbsp;·&nbsp; TypeScript + React</span>
+                        <span className="sm:hidden">Chrome Extension · MV3 · TypeScript</span>
                     </motion.div>
 
                     {/* Headline */}
                     <motion.h1 variants={FU}
-                        className="font-black leading-[1.05] mb-8 tracking-tight"
-                        style={{ fontFamily: T.serif, color: T.textMid, fontSize: "clamp(3rem, 8vw, 7rem)" }}>
+                        className="font-black leading-[1.08] mb-6 tracking-tight"
+                        style={{ fontFamily: T.serif, color: T.textMid, fontSize: "clamp(2rem, 5.5vw, 4.5rem)" }}>
                         Find any file.<br />
                         <span style={{ color: T.amber }}>Across every workspace.</span><br />
                         In seconds.
                     </motion.h1>
 
-                    <motion.p variants={FU} className="text-xl leading-relaxed mb-12 max-w-2xl mx-auto" style={{ color: T.textGray, fontSize: "clamp(1rem, 2vw, 1.25rem)" }}>
+                    <motion.p variants={FU} className="text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto" style={{ color: T.textGray }}>
                         The missing search layer for freelancers and agencies. One search box indexes all your Slack workspaces locally — sub-100ms results, zero server costs, forever.
                     </motion.p>
 
-                    <motion.div variants={FU} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <motion.div variants={FU} className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center">
                         <motion.a href="/slackmemory-extension.zip" download="slackmemory-extension.zip"
-                            className="no-underline font-bold py-5 px-10 rounded-2xl flex items-center gap-2.5 text-lg"
-                            style={{ backgroundColor: T.amber, color: "#fff", boxShadow: "0 16px 48px -8px rgba(157,114,56,0.55)", fontSize: "1.05rem" }}
-                            whileHover={{ scale: 1.04, boxShadow: "0 24px 64px -8px rgba(157,114,56,0.65)" }} whileTap={{ scale: 0.97 }}
+                            className="no-underline font-bold py-4 px-8 rounded-2xl flex items-center justify-center gap-2.5 text-base"
+                            style={{ backgroundColor: T.amber, color: "#fff", boxShadow: "0 12px 40px -8px rgba(157,114,56,0.55)" }}
+                            whileHover={{ scale: 1.04, boxShadow: "0 20px 56px -8px rgba(157,114,56,0.65)" }} whileTap={{ scale: 0.97 }}
                             transition={{ type: "spring", stiffness: 400, damping: 17 }}>
                             <motion.span className="material-icons-round" animate={{ y: [0, -3, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>download</motion.span>
                             Download — Free
                         </motion.a>
-                        <motion.a href="#demo" className="no-underline font-semibold py-5 px-10 rounded-2xl flex items-center gap-2.5 text-base border"
-                            style={{ backgroundColor: "transparent", color: T.textMid, borderColor: "rgba(157,114,56,0.25)", fontSize: "1.05rem" }}
+                        <motion.a href="#demo" className="no-underline font-semibold py-4 px-8 rounded-2xl flex items-center justify-center gap-2.5 text-base border"
+                            style={{ backgroundColor: "transparent", color: T.textMid, borderColor: "rgba(157,114,56,0.25)" }}
                             whileHover={{ backgroundColor: "rgba(157,114,56,0.07)", borderColor: "rgba(157,114,56,0.45)" }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
                             <span className="material-icons-round" style={{ color: T.amber, fontSize: 22 }}>play_circle</span>
                             Watch Demo
@@ -308,7 +311,7 @@ export default function SlackMemoryPage() {
                     </motion.div>
 
                     {/* Scroll cue */}
-                    <motion.div variants={FU} className="mt-20 flex flex-col items-center gap-2" style={{ color: T.textMuted }}>
+                    <motion.div variants={FU} className="mt-12 md:mt-16 flex flex-col items-center gap-2" style={{ color: T.textMuted }}>
                         <span className="text-xs font-medium tracking-widest uppercase">Scroll to explore</span>
                         <motion.span className="material-icons-round" animate={{ y: [0, 6, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>keyboard_arrow_down</motion.span>
                     </motion.div>
@@ -317,18 +320,20 @@ export default function SlackMemoryPage() {
 
             {/* ════ STATS STRIP ════════════════════════════════════════════════ */}
             <motion.section ref={statsRef} initial="hidden" animate={inStats ? "visible" : "hidden"} variants={SC}
-                className="py-20 px-6 lg:px-16" style={{ backgroundColor: T.dark }}>
+                className="py-14 md:py-20 px-5 md:px-8 lg:px-16" style={{ backgroundColor: T.dark }}>
                 <div className="max-w-screen-xl mx-auto">
-                    <div className="grid grid-cols-3 gap-8 divide-x" style={{ divideColor: "rgba(255,255,255,0.06)" }}>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
                         {[
                             { num: <><Counter to={100} suffix="ms" /></>, sub: "average search latency", icon: "bolt" },
                             { num: <><Counter to={500} suffix="+" /></>, sub: "files indexed per workspace", icon: "folder_open" },
                             { num: "$0", sub: "server cost — forever", icon: "savings" },
                         ].map((s, i) => (
-                            <motion.div key={i} variants={FU} transition={{ delay: i * 0.12 }} className="flex flex-col items-center text-center px-6 py-4">
-                                <span className="material-icons-round mb-4" style={{ color: T.amber, fontSize: 36 }}>{s.icon}</span>
-                                <div className="font-black mb-2" style={{ fontFamily: T.serif, color: "#fff", fontSize: "clamp(2.5rem, 5vw, 4rem)", lineHeight: 1 }}>{s.num}</div>
-                                <div className="text-sm font-medium tracking-wide" style={{ color: "rgba(255,255,255,0.4)" }}>{s.sub}</div>
+                            <motion.div key={i} variants={FU} transition={{ delay: i * 0.12 }}
+                                className="flex flex-col items-center text-center px-4 py-4 rounded-2xl"
+                                style={{ borderTop: i > 0 ? "1px solid rgba(255,255,255,0.06)" : undefined }}>
+                                <span className="material-icons-round mb-3" style={{ color: T.amber, fontSize: 32 }}>{s.icon}</span>
+                                <div className="font-black mb-1.5" style={{ fontFamily: T.serif, color: "#fff", fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1 }}>{s.num}</div>
+                                <div className="text-xs md:text-sm font-medium tracking-wide" style={{ color: "rgba(255,255,255,0.4)" }}>{s.sub}</div>
                             </motion.div>
                         ))}
                     </div>
@@ -337,7 +342,7 @@ export default function SlackMemoryPage() {
 
             {/* ════ VIDEO ══════════════════════════════════════════════════════ */}
             <motion.section id="demo" ref={videoRef} initial="hidden" animate={inVideo ? "visible" : "hidden"} variants={SC}
-                className="py-24 px-6 lg:px-16">
+                className="py-14 md:py-24 px-5 md:px-8 lg:px-16">
                 <div className="max-w-screen-xl mx-auto">
                     <motion.p variants={FU} className="text-sm font-bold tracking-widest uppercase text-center mb-4" style={{ color: T.amber }}>See it in action</motion.p>
                     <motion.h2 variants={FU} className="font-black text-center mb-4 tracking-tight" style={{ fontFamily: T.serif, color: T.textMid, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}>
@@ -354,8 +359,8 @@ export default function SlackMemoryPage() {
 
             {/* ════ APP PREVIEW (split) ═════════════════════════════════════ */}
             <motion.section ref={previewRef} initial="hidden" animate={inPreview ? "visible" : "hidden"} variants={SC}
-                className="py-24 px-6 lg:px-16" style={{ backgroundColor: T.creamMid }}>
-                <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+                className="py-14 md:py-24 px-5 md:px-8 lg:px-16" style={{ backgroundColor: T.creamMid }}>
+                <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-24 items-center">
                     {/* Text side */}
                     <div>
                         <motion.p variants={FL} className="text-sm font-bold tracking-widest uppercase mb-4" style={{ color: T.amber }}>The interface</motion.p>
@@ -363,7 +368,7 @@ export default function SlackMemoryPage() {
                             Clean, fast,<br />distraction-free.
                         </motion.h2>
                         <motion.p variants={FL} className="text-lg leading-relaxed mb-8" style={{ color: T.textGray }}>
-                            Every pixel serves a purpose. No cluttered sidebars, no complicated settings — just your files, instantly searchable across every workspace you've connected.
+                            Every pixel serves a purpose. No cluttered sidebars, no complicated settings — just your files, instantly searchable across every workspace you&apos;ve connected.
                         </motion.p>
                         <motion.div variants={FL} className="space-y-4">
                             {["Search by name, sender, or workspace", "One-click open in Slack", "File type icons for instant recognition", "Results in under 100ms"].map((f, i) => (
@@ -450,10 +455,10 @@ export default function SlackMemoryPage() {
             </motion.section>
 
             {/* ════ FEATURE BENTO ══════════════════════════════════════════════ */}
-            <section id="features" ref={featuresRef} className="py-24 px-6 lg:px-16">
+            <section id="features" ref={featuresRef} className="py-14 md:py-24 px-5 md:px-8 lg:px-16">
                 <div className="max-w-screen-xl mx-auto">
                     <motion.p initial="hidden" animate={inFeatures ? "visible" : "hidden"} variants={FU}
-                        className="text-sm font-bold tracking-widest uppercase text-center mb-4" style={{ color: T.amber }}>Why it's different</motion.p>
+                        className="text-sm font-bold tracking-widest uppercase text-center mb-4" style={{ color: T.amber }}>Why it&apos;s different</motion.p>
                     <motion.h2 initial="hidden" animate={inFeatures ? "visible" : "hidden"} variants={FU}
                         className="font-black text-center mb-4 tracking-tight" style={{ fontFamily: T.serif, color: T.textMid, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}>
                         Built for how you actually work.
@@ -468,7 +473,7 @@ export default function SlackMemoryPage() {
 
                         {/* Hero feature — full row */}
                         <motion.div variants={SI}
-                            className="md:col-span-3 rounded-3xl p-10 lg:p-14 border relative overflow-hidden flex flex-col md:flex-row gap-10 items-start"
+                            className="md:col-span-3 rounded-3xl p-8 md:p-10 lg:p-14 border relative overflow-hidden flex flex-col md:flex-row gap-6 md:gap-10 items-start"
                             style={{ background: `linear-gradient(135deg, ${T.dark} 0%, ${T.darkMid} 100%)`, borderColor: "rgba(255,255,255,0.04)" }}
                             whileHover={{ boxShadow: "0 24px 80px rgba(0,0,0,0.4)" }}>
                             <motion.div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full pointer-events-none"
@@ -481,7 +486,7 @@ export default function SlackMemoryPage() {
                             <div>
                                 <h3 className="font-black text-white text-2xl lg:text-3xl mb-3" style={{ fontFamily: T.serif }}>$0 server cost — forever.</h3>
                                 <p className="text-base leading-relaxed max-w-2xl" style={{ color: "rgba(255,255,255,0.5)" }}>
-                                    Everything lives in IndexedDB on the user's machine. No backend to host, no database to pay for, no infrastructure to scale. Every dollar of revenue you make is nearly pure margin from day one.
+                                    Everything lives in IndexedDB on the user&apos;s machine. No backend to host, no database to pay for, no infrastructure to scale. Every dollar of revenue you make is nearly pure margin from day one.
                                 </p>
                             </div>
                         </motion.div>
@@ -511,11 +516,11 @@ export default function SlackMemoryPage() {
                             { icon: "open_in_new", title: "One-Click Open", desc: "Jump straight to the file inside Slack." },
                             { icon: "keyboard", title: "Keyboard Accessible", desc: "Tab, Enter, Space — fully navigable without a mouse." },
                         ].map((f, i) => (
-                            <motion.div key={i} variants={FU} transition={{ delay: i * 0.08 }}
+                            <motion.div key={i} variants={FU}
                                 className="rounded-3xl p-7 border"
                                 style={{ backgroundColor: "#fff", borderColor: "rgba(157,114,56,0.08)", boxShadow: "0 2px 8px rgba(0,0,0,0.03)" }}
                                 whileHover={{ boxShadow: "0 12px 36px rgba(157,114,56,0.12)", borderColor: "rgba(157,114,56,0.22)", y: -3 }}
-                                transition={{ type: "spring", stiffness: 400, damping: 20 }}>
+                                transition={{ delay: i * 0.08, type: "spring", stiffness: 400, damping: 20 }}>
                                 <motion.span className="material-icons-round mb-4 block" style={{ color: T.amber, fontSize: 26 }}
                                     whileHover={{ scale: 1.2, rotate: 8 }}>{f.icon}</motion.span>
                                 <p className="font-semibold text-base mb-1.5" style={{ color: T.textMid }}>{f.title}</p>
@@ -527,12 +532,12 @@ export default function SlackMemoryPage() {
             </section>
 
             {/* ════ HOW IT WORKS (dark) ═════════════════════════════════════ */}
-            <section id="how-it-works" ref={stepsRef} className="py-24 px-6 lg:px-16" style={{ backgroundColor: T.dark }}>
+            <section id="how-it-works" ref={stepsRef} className="py-14 md:py-24 px-5 md:px-8 lg:px-16" style={{ backgroundColor: T.dark }}>
                 <div className="max-w-screen-xl mx-auto">
                     <motion.p initial="hidden" animate={inSteps ? "visible" : "hidden"} variants={FU}
                         className="text-sm font-bold tracking-widest uppercase text-center mb-4" style={{ color: T.amber }}>Setup in minutes</motion.p>
                     <motion.h2 initial="hidden" animate={inSteps ? "visible" : "hidden"} variants={FU}
-                        className="font-black text-white text-center mb-20 tracking-tight" style={{ fontFamily: T.serif, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}>
+                        className="font-black text-white text-center mb-12 md:mb-20 tracking-tight" style={{ fontFamily: T.serif, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}>
                         How it works.
                     </motion.h2>
 
@@ -565,7 +570,7 @@ export default function SlackMemoryPage() {
             </section>
 
             {/* ════ WHAT YOU GET ════════════════════════════════════════════ */}
-            <section ref={benefitsRef} className="py-24 px-6 lg:px-16">
+            <section ref={benefitsRef} className="py-14 md:py-24 px-5 md:px-8 lg:px-16">
                 <div className="max-w-screen-xl mx-auto">
                     <motion.p initial="hidden" animate={inBenefits ? "visible" : "hidden"} variants={FU}
                         className="text-sm font-bold tracking-widest uppercase text-center mb-4" style={{ color: T.amber }}>Included</motion.p>
@@ -607,7 +612,7 @@ export default function SlackMemoryPage() {
 
             {/* ════ CTA (dark full-bleed) ═══════════════════════════════════ */}
             <motion.section ref={ctaRef} initial="hidden" animate={inCta ? "visible" : "hidden"} variants={SC}
-                className="py-32 px-6 lg:px-16 relative overflow-hidden" style={{ backgroundColor: T.dark }}>
+                className="py-20 md:py-32 px-5 md:px-8 lg:px-16 relative overflow-hidden" style={{ backgroundColor: T.dark }}>
                 <motion.div className="absolute inset-0 pointer-events-none"
                     style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(157,114,56,0.18) 0%, transparent 60%)" }} />
                 <motion.div className="absolute left-0 right-0 bottom-0 h-px" style={{ background: "linear-gradient(to right, transparent, rgba(157,114,56,0.4), transparent)" }} />
@@ -627,7 +632,7 @@ export default function SlackMemoryPage() {
                     </motion.p>
                     <motion.div variants={FU}>
                         <motion.a href="/slackmemory-extension.zip" download="slackmemory-extension.zip"
-                            className="inline-flex items-center gap-3 font-bold py-5 px-12 rounded-2xl text-lg no-underline"
+                            className="inline-flex w-full sm:w-auto items-center justify-center gap-3 font-bold py-4 md:py-5 px-8 md:px-12 rounded-2xl text-base md:text-lg no-underline"
                             style={{ backgroundColor: T.amber, color: "#fff", boxShadow: "0 16px 64px -8px rgba(157,114,56,0.7)" }}
                             whileHover={{ scale: 1.05, boxShadow: "0 24px 80px -8px rgba(157,114,56,0.85)" }} whileTap={{ scale: 0.97 }}
                             transition={{ type: "spring", stiffness: 400, damping: 17 }}>
@@ -642,7 +647,7 @@ export default function SlackMemoryPage() {
             </motion.section>
 
             {/* ════ FOOTER ═════════════════════════════════════════════════ */}
-            <footer className="px-8 lg:px-16 py-8 border-t" style={{ borderColor: "rgba(157,114,56,0.1)", backgroundColor: T.cream }}>
+            <footer className="px-5 md:px-8 lg:px-16 py-8 border-t" style={{ borderColor: "rgba(157,114,56,0.1)", backgroundColor: T.cream }}>
                 <div className="max-w-screen-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
                         <img src="/icon48.png" alt="SM" className="w-5 h-5 opacity-60" />
