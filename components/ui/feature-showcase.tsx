@@ -183,7 +183,7 @@ export function FeatureShowcase({
                 {/* Right column */}
                 <div className="md:col-span-6">
                     <Card
-                        className="relative overflow-hidden rounded-2xl border border-border bg-card/40 p-0 shadow-sm h-[10rem] md:h-full md:min-h-[var(--panel-min-height)]"
+                        className="relative overflow-hidden rounded-xl border border-border bg-card/40 p-0 shadow-sm h-[10rem] md:h-full md:min-h-[var(--panel-min-height)]"
                         style={{ "--panel-min-height": `${panelMinHeight}px` } as React.CSSProperties}
                     >
                         <Tabs defaultValue={initial} className="relative h-full w-full">

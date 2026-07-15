@@ -2,10 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   distDir: '.next',
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
 }
 
-module.exports = nextConfig 
+module.exports = nextConfig
 

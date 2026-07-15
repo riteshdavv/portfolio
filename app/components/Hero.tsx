@@ -40,7 +40,7 @@ export default function Hero() {
       >
         <section id="about" className="">
           <div className="container mx-auto px-2 sm:px-6 lg:px-8 space-y-8">
-            <ElysiumBadge/>
+            <ElysiumBadge />
             <div className="flex flex-col items-center justify-center space-y-6 text-center">
               <div className="flex flex-col justify-center items-center space-y-6 px-2 cursor-default">
                 <h1 className={cn("text-center tracking-tight text-3xl sm:text-5xl md:text-[4rem] text-gray-500 dark:text-gray-300 py-2", instrument.className)}>
@@ -59,14 +59,14 @@ export default function Hero() {
                     <Image src="/ritesh.png" alt="Ritesh Kumar Singh" width={128} height={128} className="w-18 h-10 object-cover scale-130 hover: transition-transform ease-in-out -translate-y-0.5 translate-x-[1.25px]" />
                   </span> &nbsp;
                   <span className="bg-gradient-to-r from-gray-800 to-gray-800 dark:from-[#ffd0b7] dark:to-[#ffbb67] bg-clip-text text-transparent font-medium">
-                    a GSoC'25 Contributor.
+                    a GSoC'25 Contributplor.
                   </span>
                 </h3>
-                
+
               </div>
               <div className="flex flex-col sm:flex-row gap-x-8 gap-y-4 pt-6">
                 <Link href="#projects" className="">
-                  <InteractiveHoverButton text="View My Projects"/>
+                  <InteractiveHoverButton text="View My Projects" />
                 </Link>
                 <div className="flex space-x-4 justify-center">
                   <Link href="https://github.com/riteshdavv" target="_blank">
