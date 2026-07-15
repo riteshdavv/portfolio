@@ -299,7 +299,7 @@ export default function SlackMemoryPage() {
                             style={{ backgroundColor: T.amber, color: "#fff", boxShadow: "0 12px 40px -8px rgba(157,114,56,0.55)" }}
                             whileHover={{ scale: 1.04, boxShadow: "0 20px 56px -8px rgba(157,114,56,0.65)" }} whileTap={{ scale: 0.97 }}
                             transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                            <motion.span className="material-icons-round" animate={{ y: [0, -3, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>download</motion.span>
+                            <motion.span className="material-icons-round" style={{ display: "inline-block" }} animate={{ y: [0, -4, 0] }} transition={{ duration: 0.5, repeat: Infinity, ease: "easeInOut", type: "tween" }}>download</motion.span>
                             Download — Free
                         </motion.a>
                         <motion.a href="#demo" className="no-underline font-semibold py-4 px-8 rounded-2xl flex items-center justify-center gap-2.5 text-base border"
@@ -543,8 +543,8 @@ export default function SlackMemoryPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-16 relative">
                         {/* Connectors */}
-                        <div className="hidden md:block absolute top-10 left-[calc(33%+24px)] w-[calc(33%-48px)] border-t-2 border-dashed" style={{ borderColor: "rgba(157,114,56,0.25)" }} />
-                        <div className="hidden md:block absolute top-10 left-[calc(66%+24px)] w-[calc(34%-48px)] border-t-2 border-dashed" style={{ borderColor: "rgba(157,114,56,0.25)" }} />
+                        <div className="hidden md:block absolute top-10 border-t-2 border-dashed" style={{ left: "calc(16.666% + 56px)", width: "calc(33.333% - 112px)", borderColor: "rgba(157,114,56,0.25)" }} />
+                        <div className="hidden md:block absolute top-10 border-t-2 border-dashed" style={{ left: "calc(50% + 56px)", width: "calc(33.333% - 112px)", borderColor: "rgba(157,114,56,0.25)" }} />
 
                         {[
                             { num: "01", icon: "link", title: "Connect Workspaces", desc: "Authorize each Slack org via OAuth 2.0. Read-only scope — we never touch your messages." },
@@ -636,7 +636,7 @@ export default function SlackMemoryPage() {
                             style={{ backgroundColor: T.amber, color: "#fff", boxShadow: "0 16px 64px -8px rgba(157,114,56,0.7)" }}
                             whileHover={{ scale: 1.05, boxShadow: "0 24px 80px -8px rgba(157,114,56,0.85)" }} whileTap={{ scale: 0.97 }}
                             transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                            <motion.span className="material-icons-round" animate={{ y: [0, -3, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>download</motion.span>
+                            <motion.span className="material-icons-round" style={{ display: "inline-block" }} animate={{ y: [0, -4, 0] }} transition={{ duration: 0.5, repeat: Infinity, ease: "easeInOut", type: "tween" }}>download</motion.span>
                             Download — It&apos;s Free
                         </motion.a>
                         <p className="text-sm mt-5" style={{ color: "rgba(255,255,255,0.25)" }}>
