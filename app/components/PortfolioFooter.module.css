@@ -1,0 +1,300 @@
+.footer,
+.footer * {
+  box-sizing: border-box;
+}
+
+.footer {
+  --desk: #ebe8dc;
+  --paper-bright: #fcfbf5;
+  --ink: #1d211c;
+  --muted: #60665c;
+  --green: #315f45;
+  --green-deep: #224631;
+  --red-ink: #a63428;
+  --tape: rgba(132, 184, 88, 0.54);
+  --tape-edge: rgba(88, 134, 54, 0.3);
+  --mono: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  --sans: var(--font-manrope), "Manrope", sans-serif;
+  --serif: var(--font-instrument-serif), "Instrument Serif", serif;
+  --hand: var(--font-hand), "Caveat", cursive;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(72px, 8vw, 118px) 0 clamp(30px, 4vw, 48px);
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--sans);
+  border-top: 1px solid rgba(29, 33, 28, 0.1);
+}
+
+.paperTexture {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background-image:
+    repeating-linear-gradient(to right, transparent 0 95px, rgba(49, 95, 69, 0.08) 95px 96px),
+    repeating-linear-gradient(to bottom, transparent 0 95px, rgba(49, 95, 69, 0.08) 95px 96px),
+    radial-gradient(circle, rgba(29, 33, 28, 0.14) 0.65px, transparent 0.9px);
+  background-size: 96px 96px, 96px 96px, 24px 24px;
+}
+
+.footerInner {
+  width: min(100% - clamp(40px, 12vw, 220px), 1240px);
+  margin: 0 auto;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1.1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.brandLockup {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.wordmark {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.wordmarkDot {
+  color: var(--green);
+}
+
+.brandStatement {
+  margin: 16px 0 22px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.scribbleNote {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.scribbleNote span {
+  font-family: var(--hand);
+  font-size: 22px;
+  color: var(--red-ink);
+}
+
+.doodle {
+  width: 160px;
+  height: auto;
+  stroke: var(--red-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doodleFine {
+  stroke-width: 1.1;
+  opacity: 0.65;
+}
+
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.socialLinks a {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  text-decoration: none;
+}
+
+.socialLinks a:hover {
+  text-decoration: underline;
+}
+
+.navBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.columnLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.navBlock a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.navBlock a:hover {
+  color: var(--green-deep);
+  transform: translateX(3px);
+}
+
+.navBlock a span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.contactColumn {
+  position: relative;
+}
+
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape);
+  border-left: 1px dashed var(--tape-edge);
+  border-right: 1px dashed var(--tape-edge);
+  z-index: 3;
+}
+
+.contactNote {
+  position: relative;
+  padding: 28px 26px 24px;
+  background: var(--paper-bright);
+  border: 1px solid rgba(29, 33, 28, 0.16);
+  box-shadow: 0 18px 38px rgba(29, 33, 28, 0.11);
+  transform: rotate(-1.4deg);
+}
+
+.noteKicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--green-deep);
+  margin-bottom: 8px;
+}
+
+.contactNote h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.contactNote p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.contactNote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--green-deep);
+  color: var(--paper-bright);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.contactNote a:hover {
+  background: #173322;
+}
+
+.noteEmail {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 6px 9px;
+  border: 2px solid rgba(166, 52, 40, 0.65);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: rgba(166, 52, 40, 0.78);
+  text-align: center;
+  transform: rotate(-6deg);
+}
+
+.bottomRule {
+  margin: clamp(38px, 5vw, 58px) 0 18px;
+}
+
+.ruleScribble {
+  width: 100%;
+  height: 16px;
+  stroke: rgba(29, 33, 28, 0.24);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.legalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.backToTop {
+  color: var(--green-deep);
+  text-decoration: none;
+}
+
+.backToTop:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .contactNote {
+    transform: none;
+  }
+}

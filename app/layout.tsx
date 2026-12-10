@@ -1,7 +1,15 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Poppins, Instrument_Serif } from 'next/font/google'
+import {
+  Inter,
+  Playfair_Display,
+  Poppins,
+  Instrument_Serif,
+  Caveat,
+  Manrope,
+  IBM_Plex_Mono,
+} from 'next/font/google'
 import "./globals.css";
 import type React from "react";
 
@@ -16,13 +24,29 @@ const poppins = Poppins({
 const instrument = Instrument_Serif({
   subsets: ['latin'],
   variable: '--font-instrument-serif',
-  weight: ['400']
+  weight: ['400'],
+  style: ['normal', 'italic']
+})
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-hand',
+  weight: ['400', '500', '600', '700']
+})
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  weight: ['400', '500', '600', '700', '800']
+})
+const ibmMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-ibm-mono',
+  weight: ['400', '500', '600']
 })
 
 export const metadata: Metadata = {
-  title: "Ritesh Kumar Singh - GSoC'25 Contributor",
+  title: "Ritesh Kumar Singh | Systems, AI & Open Source",
   description:
-    "Portfolio website showcasing full stack development projects and skills",
+    "Portfolio of Ritesh Kumar Singh: GSoC '25 Contributor, systems & full-stack engineer building intelligent web systems, local-first tools, and open-source modules.",
   icons: {
     icon: '/logo.png'
   },
@@ -34,7 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${poppins.variable} ${instrument.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${playfair.variable} ${poppins.variable} ${instrument.variable} ${caveat.variable} ${manrope.variable} ${ibmMono.variable}`}
+    >
       <head>
         <meta
           name="viewport"

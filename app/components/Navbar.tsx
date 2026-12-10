@@ -29,7 +29,7 @@ export default function Navbar() {
   // 2. Define Resume separately to control placement
   const resumeItem = {
     name: 'Resume',
-    url: 'https://drive.google.com/file/d/1m0JCbSYirb8Kp7MWdfQ25BdX4tydvzum/view?usp=sharing',
+    url: 'https://drive.google.com/file/d/1ilpG19okjPs6hujiOcH8skf_35M22tT-/view?usp=sharing',
     icon: FileText
   }
 

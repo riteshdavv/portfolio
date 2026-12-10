@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Package, Volleyball, Zap, Github, Brain, Image, Database, KeyRound } from "lucide-react";
+import { ArrowUpRight, Package, Volleyball, Zap, Github, Brain, Image, Database, KeyRound, Gamepad2, Mic, Code2, Cpu, Radio, AudioLines, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import VideoPlayer from "@/components/ui/video-player";
@@ -28,7 +28,15 @@ import {
     SiFigma,
     SiVercel,
     SiShadcnui,
-    SiHuggingface
+    SiHuggingface,
+    SiNestjs,
+    SiRedis,
+    SiSocketdotio,
+    SiVitest,
+    SiThreedotjs,
+    SiGooglegemini,
+    SiSupabase,
+    SiWebrtc
 } from "react-icons/si";
 
 import { TbApi } from "react-icons/tb";
@@ -72,6 +80,21 @@ const TECHNOLOGIES: Record<string, Technology> = {
     image: { name: "IMGFLIP - MEME GENERATION API", icon: Image },
     indexeddb: { name: "INDEXEDDB (DEXIE.JS)", icon: Database },
     slack_oauth: { name: "SLACK OAUTH 2.0", icon: KeyRound },
+    nestjs: { name: "NESTJS", icon: SiNestjs },
+    redis: { name: "REDIS", icon: SiRedis },
+    bullmq: { name: "BULLMQ", icon: Layers },
+    socketio: { name: "SOCKET.IO", icon: SiSocketdotio },
+    vitest: { name: "VITEST", icon: SiVitest },
+    gemini: { name: "GEMINI API", icon: SiGooglegemini },
+    threejs: { name: "THREE.JS / R3F", icon: SiThreedotjs },
+    monaco: { name: "MONACO EDITOR", icon: Code2 },
+    livekit: { name: "LIVEKIT (WEBRTC)", icon: SiWebrtc },
+    deepgram: { name: "DEEPGRAM", icon: AudioLines },
+    silero: { name: "SILERO VAD", icon: Mic },
+    groq: { name: "GROQ", icon: Cpu },
+    openrouter: { name: "OPENROUTER", icon: TbApi },
+    vapi: { name: "VAPI", icon: Radio },
+    supabase: { name: "SUPABASE", icon: SiSupabase },
 };
 
 export type ProjectEntry = {
@@ -97,6 +120,40 @@ export interface ProjectProps {
 
 export const defaultEntries: ProjectEntry[] = [
     {
+        icon: Gamepad2,
+        title: "Zekko - Gamified 3D Debugging Arena",
+        subtitle: "Multiplayer 3D Arena • Featured",
+        description:
+            "A multiplayer web game where players compete to fix bugs in real code inside a 3D spacecraft arena, featuring an in-browser Monaco editor, leaderboards, and a 4-tier AI debugging assistant.",
+        items: [
+            "Real-time 1v1 ranked duels (Elo ratings, replays), co-op debugging, and tournaments via Socket.IO and JWT auth",
+            "GitHub repo imports with automated secret scanning for community debugging challenges",
+            "Secure BullMQ + Redis auto-grader running untrusted submissions against Vitest in isolated Docker workers",
+            "4-tier AI debugging assistant powered by Gemini and OpenAI APIs inside a React Three Fiber 3D cockpit",
+        ],
+        image: undefined,
+        technologies: ["typescript", "nestjs", "postgres", "prisma", "redis", "bullmq", "socketio", "docker", "vitest", "gemini", "openai", "nextjs", "react", "threejs", "monaco"],
+        projectUrl: "https://zekko.vercel.app",
+        githubUrl: "https://github.com/riteshdavv/zekko-game",
+    },
+    {
+        icon: Mic,
+        title: "Voice-Enabled AI Recruitment System",
+        subtitle: "AI Voice Platform • Featured",
+        description:
+            "A hiring platform where recruiters create AI-run voice interviews and candidates take them in the browser, with dedicated recruiter, candidate, and admin portals plus automated email invites.",
+        items: [
+            "Real-time AI interviewer built with Python, LiveKit (WebRTC), Deepgram (STT/TTS), and Groq",
+            "Adaptive follow-up questions with natural interruption handling via Silero VAD and Vapi/OpenRouter fallbacks",
+            "Automated PDF resume parsing (unpdf + LLM) and tailored interview question generation",
+            "Structured JSON candidate scoring, CSV report exports, and automated hiring decision emails (Nodemailer)",
+        ],
+        image: undefined,
+        technologies: ["python", "livekit", "deepgram", "silero", "groq", "openrouter", "vapi", "supabase", "postgres", "nextjs", "react", "tailwind"],
+        projectUrl: "https://recruit-ai-system.vercel.app",
+        githubUrl: "https://github.com/riteshdavv/ai-recruitment-system",
+    },
+    {
         icon: Package,
         title: "Slack Memory - Chrome Extension",
         subtitle: "Completed • Feb 2026",
@@ -114,58 +171,6 @@ export const defaultEntries: ProjectEntry[] = [
         projectUrl: "https://riteshsingh.vercel.app/slackmemory",
         githubUrl: "https://github.com/riteshdavv/slackmemory",
     },
-    {
-        icon: Volleyball,
-        title: "Elysium - AI Reality Time Logger",
-        subtitle: "Work In Progress • Dec 2025",
-        description:
-            "An AI-powered productivity tracker that logs keystrokes, app usage, and time spent; then compares it against your daily goals to generate behavioral insights.",
-        items: [
-            "Improved user time-allocation by 40% via log analysis",
-            "95%+ accuracy tracking using native OS APIs",
-            "Robust data pipelines for session logging",
-            "Actionable insights mapping behavior to goals",
-        ],
-        image: "/elysium.png",
-        technologies: ["rust", "tauri", "python", "ollama", "openai", "postgres", "api", "nextjs", "react", "typescript", "prisma"],
-        projectUrl: "https://riteshsingh.vercel.app/elysium",
-        githubUrl: "https://github.com/riteshdavv/elysium",
-    },
-    {
-        icon: Brain,
-        title: "Cerebral - Automation Assistant",
-        subtitle: "Work In Progress • Dec 2025",
-        description:
-            "An AI assistant that automates multi-app workspace setup, intelligently detects developer intent, identifies productivity barriers and organizes workflows based on user needs.",
-        items: [
-            "Automated 20+ frequent development tasks",
-            "Reduced context-switching time by 60%",
-            "Automated multi-app workspace setup via scripts",
-            "85% accuracy intent-detection system",
-        ],
-        image: "/cerebral.png",
-        technologies: ["rust", "tauri", "python", "chrome", "docker", "ollama", "openai", "api"],
-        projectUrl: "https://riteshsingh.vercel.app/cerebral",
-        githubUrl: "https://github.com/riteshdavv/cerebral",
-    },
-    {
-        icon: Zap,
-        title: "BuggedIRL - AI Bug to Meme",
-        subtitle: "Version 1.2.0 • Mar 2025",
-        description:
-            "An AI-powered bug-to-meme generator that turns frustrating errors into shareable comic relief.",
-        items: [
-            "Animated dropdown menus and modals",
-            "Smooth transitions between pages",
-            "Custom easing curves for a premium feel",
-            "Reduced layout shift for better stability",
-        ],
-        image:
-            "/buggedirl.png",
-        technologies: ["nextjs", "huggingface", "image"],
-        projectUrl: "https://bugged-irl.vercel.app",
-        githubUrl: "https://github.com/riteshdavv/buggedirl",
-    }
 ];
 
 // Technology badge component
@@ -178,6 +183,63 @@ function TechBadge({ techKey }: { techKey: string }) {
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-gray-700 bg-gray-900/50 text-xs font-medium text-gray-300 hover:border-gray-600 transition-colors">
             <IconComponent className="h-3.5 w-3.5" />
             <span>{tech.name}</span>
+        </div>
+    );
+}
+
+// Fallback visual card when a project has no video or image
+function ProjectPreviewCard({ entry, className }: { entry: ProjectEntry; className?: string }) {
+    const Icon = entry.icon;
+    return (
+        <div
+            className={cn(
+                "relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-[#bd925d]/30 bg-gradient-to-br from-neutral-950 via-neutral-900 to-[#1a140d] p-8 shadow-lg",
+                className
+            )}
+        >
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#bd925d]/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#ffcfa5]/10 blur-3xl" />
+
+            <div className="relative z-10 flex items-center justify-between">
+                <span className="flex items-center justify-center rounded-xl border border-[#bd925d]/50 bg-[#bd925d]/10 p-3">
+                    <Icon size={28} color="#ffcfa5" />
+                </span>
+                {entry.projectUrl && (
+                    <Link
+                        href={entry.projectUrl}
+                        target="_blank"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#bd925d]/40 bg-neutral-900/80 px-3.5 py-1.5 text-xs font-medium text-[#ffcfa5] transition-colors hover:border-[#ffcfa5]"
+                    >
+                        <span>{entry.projectUrl.replace(/^https?:\/\//, "")}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                )}
+            </div>
+
+            <div className="relative z-10 my-auto py-8 space-y-3">
+                <p className="text-xs font-medium uppercase tracking-widest text-[#bd925d]">
+                    {entry.subtitle}
+                </p>
+                <h3 className={cn("text-3xl md:text-4xl font-bold tracking-tight text-[#ffcfa5]", instrument.className)}>
+                    {entry.title}
+                </h3>
+                <p className="text-sm text-neutral-300/90 leading-relaxed max-w-lg">
+                    {entry.description}
+                </p>
+            </div>
+
+            {entry.technologies && entry.technologies.length > 0 && (
+                <div className="relative z-10 flex flex-wrap gap-2">
+                    {entry.technologies.slice(0, 6).map((techKey, i) => (
+                        <TechBadge key={i} techKey={techKey} />
+                    ))}
+                    {entry.technologies.length > 6 && (
+                        <span className="flex items-center px-2.5 py-1 rounded-md border border-gray-700/70 bg-gray-900/50 text-xs font-medium text-gray-400">
+                            +{entry.technologies.length - 6} more
+                        </span>
+                    )}
+                </div>
+            )}
         </div>
     );
 }
@@ -348,7 +410,7 @@ export default function ProjectTimeline({
                                 className="min-h-[85vh] flex items-start py-12"
                             >
                                 <div
-                                    className={`relative w-full overflow-hidden rounded-xl ${entry.video ? "h-auto" : "h-[70vh] bg-amber-200"} will-change-[transform,opacity] ${activeIndex === index
+                                    className={`relative w-full overflow-hidden rounded-xl ${entry.video ? "h-auto" : entry.image ? "h-[70vh] bg-amber-200" : "h-[70vh] bg-neutral-950"} will-change-[transform,opacity] ${activeIndex === index
                                         ? "opacity-100 scale-100"
                                         : "opacity-40 scale-95"
                                         }`}
@@ -369,7 +431,9 @@ export default function ProjectTimeline({
                                                 loading="lazy"
                                             />
                                         </div>
-                                    ) : null}
+                                    ) : (
+                                        <ProjectPreviewCard entry={entry} />
+                                    )}
                                 </div>
                             </div>
                         ))}
@@ -413,7 +477,9 @@ export default function ProjectTimeline({
                                             loading="lazy"
                                         />
                                     </div>
-                                ) : null}
+                                ) : (
+                                    <ProjectPreviewCard entry={entry} className="min-h-[300px]" />
+                                )}
                             </div>
                             <ContentPanel entry={entry} />
                         </div>
