@@ -47,9 +47,6 @@ export const metadata: Metadata = {
   title: "Ritesh Kumar Singh | Systems, AI & Open Source",
   description:
     "Portfolio of Ritesh Kumar Singh: GSoC '25 Contributor, systems & full-stack engineer building intelligent web systems, local-first tools, and open-source modules.",
-  icons: {
-    icon: '/logo.png'
-  },
 };
 
 export default function RootLayout({

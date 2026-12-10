@@ -130,6 +130,16 @@ export default function PortfolioHero() {
                 >
                   <FaEnvelope size={16} />
                 </a>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.socialBtn}
+                  aria-label="Resume"
+                  title="Resume"
+                >
+                  <FileText size={16} />
+                </a>
               </div>
             </div>
           </div>
@@ -139,8 +149,10 @@ export default function PortfolioHero() {
               <span className={styles.tape} aria-hidden="true" />
               <div className={styles.photoFrame}>
                 <img
-                  src="/ritesh.png"
+                  src="/ritesh.webp"
                   alt="Ritesh Kumar Singh"
+                  fetchPriority="high"
+                  decoding="async"
                   className={styles.photoImg}
                 />
               </div>
@@ -158,12 +170,12 @@ export default function PortfolioHero() {
                   <span>Drupal × Appwrite</span>
                 </div>
                 <div className={styles.statItem}>
-                  <strong>3rd Pos</strong>
-                  <span>Invento Hackathon</span>
+                  <strong>Real-Time</strong>
+                  <span>WebRTC · Socket.IO</span>
                 </div>
                 <div className={styles.statItem}>
-                  <strong>SIH</strong>
-                  <span>Led Team of 6</span>
+                  <strong>AI + 3D</strong>
+                  <span>Voice · Arenas</span>
                 </div>
               </div>
             </div>
